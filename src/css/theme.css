@@ -1,0 +1,38 @@
+:root {
+  /* Minimalist Editorial Theme - Light Mode */
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --text-light: #555555;
+  --primary-color: #197A56; /* Stark Emerald Green */
+  --secondary-color: #000000;
+  --accent-color: #197A56;
+  --glass-bg: #ffffff;
+  --glass-border: #000000; /* Stark black borders */
+  --shadow: none;
+  --btn-bg: #ffffff;
+  --btn-bg-hover: #000000;
+  --card-bg: #ffffff;
+}
+
+body.dark-theme {
+  /* Minimalist Editorial Theme - Dark Mode */
+  --bg-color: #111111;
+  --text-color: #ffffff;
+  --text-light: #aaaaaa;
+  --primary-color: #197A56;
+  --secondary-color: #ffffff;
+  --accent-color: #197A56;
+  --glass-bg: #111111;
+  --glass-border: #ffffff; /* Stark white borders */
+  --shadow: none;
+  --btn-bg: #111111;
+  --btn-bg-hover: #ffffff;
+  --card-bg: #111111;
+}
+
+.theme-transition,
+.theme-transition *,
+.theme-transition *:before,
+.theme-transition *:after {
+  transition: all 0.3s ease-in-out !important;
+}

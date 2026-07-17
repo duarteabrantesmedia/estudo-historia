@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#197A56">
+    <title>Estudo Interativo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23197A56'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial Black, sans-serif' font-weight='900' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+    <header class="glass-header">
+        <div class="logo" id="logo-btn">HCT <span>Study</span></div>
+        <div class="header-center">
+        </div>
+        <div class="header-right">
+            <button class="glass-btn btn-icon" id="btn-theme-toggle">ESCURO</button>
+            <button class="glass-btn btn-icon" id="btn-search-toggle">PESQUISA</button>
+            <button class="glass-btn btn-icon" id="btn-flashcards">FLASHCARDS</button>
+             <div class="score-board">Pontuação: <span id="global-score">0 pts</span>
+  <span class="tier-badge" id="tier-badge"><span id="tier-text">🥉 Bronze</span>
+  <div class="tier-progress-bar" id="tier-progress-bar">
+    <div class="tier-progress-fill" id="tier-progress-fill"></div>
+  </div></span>
+</div>
+            <button class="glass-btn btn-reset" id="btn-reset-data">REINICIAR</button>
+        </div>
+    </header>
+
+    <!-- MAP VIEW -->
+    <main id="map-view" class="view active">
+        <div class="map-layout">
+            <aside class="module-filter" id="module-filter">
+                <div class="filter-sticky">
+                    <div class="filter-header">
+                        <h3 class="filter-title">Módulos</h3>
+                        <button class="sidebar-close" id="btn-sidebar-close">✕</button>
+                    </div>
+                    <input type="text" class="filter-search" id="filter-search" placeholder="🔍 Pesquisar módulos...">
+                    <div class="filter-controls">
+                        <button class="filter-btn-main" id="btn-filter-tema">FILTRAR: Todos</button>
+                        <button class="filter-btn-main" id="btn-filter-sort">ORDENAR: Aulas</button>
+                        <div id="filter-popover" class="filter-popover hidden"></div>
+                    </div>
+                    <div class="filter-list" id="filter-list">
+                        <!-- Injected by JS -->
+                    </div>
+                    <div class="filter-actions">
+                        <button class="glass-btn btn-sm" id="btn-filter-all">TODOS</button>
+                        <button class="glass-btn btn-sm" id="btn-filter-none">LIMPAR</button>
+                    </div>
+                </div>
+            </aside>
+            <div class="map-content">
+                <button class="sidebar-toggle" id="btn-sidebar-toggle">☰</button>
+                <div class="hero-section">
+                    <h1>O TEU GUIA DE ESTUDO</h1>
+                    <p class="subtitle">Módulos abertos. Lê, foca-te nas imagens e testa o teu conhecimento.</p>
+                </div>
+                <div class="levels-container" id="levels-container">
+                    <!-- Injected by JS -->
+                </div>
+    <section id="dashboard-section" class="dashboard-section">
+      <div class="dashboard-container glass-panel">
+        <div class="dashboard-header" id="dashboard-header">
+          <h2>📊 Dashboard de Progresso</h2>
+          <button class="dashboard-collapse-btn" id="btn-dashboard-collapse">▲</button>
+        </div>
+        <div class="dashboard-body" id="dashboard-body">
+          <div class="dashboard-overview" id="dashboard-overview"></div>
+          <div class="dashboard-disciplines" id="dashboard-disciplines"></div>
+          <div class="dashboard-toggles">
+            <button class="toggle-btn active" id="btn-toggle-cards">📋 CARDS</button>
+            <button class="toggle-btn" id="btn-toggle-graphs">📊 GRÁFICOS</button>
+            <div class="dashboard-sort-wrap">
+              <button class="toggle-btn" id="btn-dashboard-sort">ORDENAR: Aulas ▾</button>
+              <div id="dashboard-sort-popover" class="filter-popover hidden" style="left: auto; right: 0;"></div>
+            </div>
+          </div>
+          <div class="dashboard-content" id="dashboard-content"></div>
+        </div>
+      </div>
+    </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ARTICLE STUDY VIEW -->
+    <main id="study-view" class="view">
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="article-container">
+            <div class="article-header-top">
+                <button class="btn-back glass-btn" id="btn-back-map">VOLTAR</button>
+                <h1 id="article-module-title" class="module-title">Título do Módulo</h1>
+                <div class="study-timer-group" id="study-timer-group">
+                    <span class="study-timer" id="study-timer-display">⏱ 00:00</span>
+                    <button class="glass-btn btn-small" id="btn-study-timer-pause">⏸</button>
+                    <span class="study-progress" id="study-progress-display">Progresso: 0%</span>
+                </div>
+            </div>
+            
+            <div class="study-layout">
+                <!-- Left: Sticky Image Column -->
+                <div class="image-column">
+                    <img id="active-image" src="" alt="Ilustração do Tópico" class="sticky-image">
+                    <div id="image-caption" class="image-caption">Legenda da Imagem</div>
+                </div>
+
+                <!-- Right: Text Column -->
+                <div class="article-column" id="section-content">
+                    <!-- Text injected here -->
+                </div>
+            </div>
+            
+            <div class="article-footer">
+                <button class="glass-btn" id="btn-prev-section">ANTERIOR</button>
+                <button class="glass-btn" id="btn-skip-quizzes" style="background: transparent; border-color: var(--glass-border); color: var(--text-color); opacity: 0.65;">APENAS LER</button>
+                <button class="glass-btn btn-primary" id="btn-next-section">PRÓXIMO</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- POPUP MODAL FOR EASY QUESTIONS -->
+    <div id="quiz-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel" style="position: relative;">
+            <button class="modal-close-btn" id="btn-close-quiz" aria-label="Fechar" style="position: absolute; top: 15px; right: 20px; background: transparent; border: none; color: var(--text-color); font-size: 1.5rem; cursor: pointer; font-family: 'Space Grotesk', sans-serif; transition: opacity 0.2s ease;">✕</button>
+            <div class="modal-header">
+                <h3>Pausa para pensar...</h3>
+                <p class="quiz-progress-text">Pergunta <span id="quiz-q-current">1</span> de <span id="quiz-q-total">1</span></p>
+            </div>
+            <div class="modal-body">
+                <p id="quiz-question"></p>
+                <div class="options-container" id="quiz-options"></div>
+                <div id="quiz-feedback" class="feedback hidden"></div>
+                <button class="glass-btn btn-primary hidden" id="btn-quiz-retry" style="margin-top: 1.5rem; width: 100%;">Tentar Novamente</button>
+                <button class="glass-btn btn-primary hidden" id="btn-quiz-next" style="margin-top: 1.5rem; width: 100%;">Próxima Pergunta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="search-modal">
+        <input type="text" id="search-input" class="search-input" placeholder="Pesquisar na matéria... (ex: von neumann)">
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <!-- FLASHCARDS VIEW -->
+    <main id="flashcards-view" class="view">
+        <div class="hero-section">
+            <h1>Flashcards</h1>
+            <p class="subtitle">Seleciona um módulo para treinar (active recall).</p>
+            <select id="flashcard-module-select" class="glass-btn" style="padding: 10px; margin-top:10px;">
+                <option value="all">Toda a Matéria</option>
+                <!-- O JS preenche o resto -->
+            </select>
+            <button class="glass-btn btn-primary" id="btn-start-flashcards">INICIAR</button>
+        </div>
+        <div id="flashcard-deck" class="hidden">
+            <div class="flashcard-container">
+                <div class="flashcard" id="active-flashcard">
+                    <div class="flashcard-front" id="flashcard-front-text">Pergunta</div>
+                    <div class="flashcard-back" id="flashcard-back-text">Resposta</div>
+                </div>
+            </div>
+            <div class="article-footer" style="justify-content: center; gap: 10px;">
+                <button class="glass-btn" id="btn-prev-flashcard">ANTERIOR</button>
+                <button class="glass-btn" id="btn-flip-flashcard">VIRAR</button>
+                <button class="glass-btn btn-primary" id="btn-next-flashcard">PRÓXIMO</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOSS FIGHT VIEW -->
+    <main id="boss-view" class="view">
+        <div class="boss-container glass-panel">
+            <h2>Desafio: <span id="boss-module-title"></span></h2>
+            <p>Responde corretamente para concluíres a matéria!</p>
+            <div id="boss-question-container">
+                <p class="boss-q-num">Pergunta <span id="boss-q-current">1</span> de <span id="boss-q-total">3</span></p>
+                <h3 id="boss-question-text"></h3>
+                <div class="options-container" id="boss-options"></div>
+                <div id="boss-feedback" class="feedback hidden"></div>
+                <button class="glass-btn btn-primary hidden" id="btn-boss-retry" style="margin-top: 1.5rem; width: 100%;">Tentar Novamente</button>
+                <button class="glass-btn btn-primary hidden" id="btn-boss-next">Próxima Pergunta</button>
+            </div>
+            <div id="boss-result-container" class="hidden">
+                <h3 id="boss-result-title">Bom trabalho!</h3>
+                <p id="boss-result-message">Módulo concluído.</p>
+                <button class="glass-btn btn-primary" id="btn-boss-finish">VOLTAR AO MAPA</button>
+            </div>
+        </div>
+    </main>
+
+    <script>var appData = [];</script>
+    <!-- m1: Aula 1 - Pensamento Helénico -->
+    <script src="data/data_m1.js"></script>
+    <!-- m2: Aula 2 - Pensamento Medieval -->
+    <script src="data/data_m2.js"></script>
+    <!-- m3: Aula 3 - Pensamento Moderno -->
+    <script src="data/data_m3.js"></script>
+    <!-- m4: Aula 4 - Copérnico -->
+    <script src="data/data_m4.js"></script>
+    <!-- m5: Aula 5 - Galileu -->
+    <script src="data/data_m5.js"></script>
+    <!-- m6: Aula 6 - Newton -->
+    <script src="data/data_m6.js"></script>
+    <!-- m7: Aula 7 - Descartes-Locke -->
+    <script src="data/data_m7.js"></script>
+    <!-- m8: Aula 8 - Pensamento Contemporâneo -->
+    <script src="data/data_m8.js"></script>
+    <!-- m9: Aula 9 - John Von Neumann -->
+    <script src="data/data_m9.js"></script>
+    <!-- m10: Aula 10 - Gerações de Computadores -->
+    <script src="data/data_m10.js"></script>
+    <!-- m11: Aula 11 - Microinformática -->
+    <script src="data/data_m11.js"></script>
+    <!-- m12: Aula 12 - Ética na Informática -->
+    <script src="data/data_m12.js"></script>
+    <!-- m13: Aula 13 - Internet -->
+    <script src="data/data_m13.js"></script>
+    <!-- m14: Aula 14 - Multimédia -->
+    <script src="data/data_m14.js"></script>
+    <!-- m15: Aula 15 - Sociedade da Informação -->
+    <script src="data/data_m15.js"></script>
+    <!-- m16: Aula 16 - Futuro da Soc. Informação -->
+    <script src="data/data_m16.js"></script>
+    <!-- m17: Aula 17 - Inteligência Artificial -->
+    <script src="data/data_m17.js"></script>
+    <script src="js/study_tools.js"></script>
+    <script src="js/productivity.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
